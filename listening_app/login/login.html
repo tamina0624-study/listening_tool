@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>リスニングツール - ログイン</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #2d3436, #1e272e);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      color: #dfe6e9;
+    }
+
+    .login-container {
+      background: #2c2c2c;
+      border-radius: 16px;
+      padding: 40px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .logo {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .logo h1:first-child {
+      font-size: 2.3em;
+      margin-bottom: 10px;
+    }
+
+    .logo h1:last-child {
+      font-size: 1.9em;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .logo p {
+      font-size: 1em;
+      color: #b2bec3;
+      margin-bottom: 0;
+    }
+
+    .description {
+      background: #3a3a3a;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 30px;
+      text-align: center;
+      color: #dcdde1;
+    }
+
+    .description h3 {
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .description p {
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    form {
+      text-align: left;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #dfe6e9;
+      user-select: none;
+    }
+
+    select, input[type="text"] {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1px solid #636e72;
+      border-radius: 8px;
+      font-size: 1em;
+      background: #1e272e;
+      color: #ffffff;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    select:focus, input[type="text"]:focus {
+      outline: none;
+      border-color: #00cec9;
+      box-shadow: 0 0 0 3px rgba(0, 206, 201, 0.2);
+    }
+
+    .button-group {
+      display: flex;
+      gap: 15px;
+      margin-top: 30px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 13px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1em;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      color: white;
+      user-select: none;
+    }
+
+    .btn-setting {
+      background: #2d98da;
+    }
+
+    .btn-testing {
+      background: linear-gradient(45deg, #6b8e23, #556b2f);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.9;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    @media (max-width: 480px) {
+      .login-container {
+        padding: 30px 20px;
+      }
+
+      .button-group {
+        flex-direction: column;
+      }
+
+      .btn {
+        flex: unset;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <div class="logo" aria-label="アプリロゴ">
+      <h1>🎧</h1>
+      <h1>リスニングツール</h1>
+      <p>英語学習アプリケーション</p>
+    </div>
+
+    <div class="description">
+      <h3>使い方</h3>
+      <p>教材名とセクションを選択して、テストページで学習を開始してください。問題を作成していない場合、設定ページで問題を作成することができます。</p>
+    </div>
+
+    <form id="loginForm" autocomplete="on">
+      <div class="form-group">
+        <label for="text_name">📚 教材名 (Text Name)</label>
+        <input type="text" id="text_name" placeholder="Enter text_name">
+      </div>
+
+      <div class="form-group">
+        <label for="text_section">📝 セクション (Text Section)</label>
+        <input type="text" id="text_section" placeholder="Enter text_section">
+      </div>
+
+      <div class="button-group">
+        <button type="button" class="btn btn-setting" onclick="goto_setting()">
+          ⚙️ 設定ページ
+        </button>
+        <button type="button" class="btn btn-testing" onclick="goto_testing()">
+          🎯 テストページ
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <script src="login.js"></script>
+</body>
+</html>

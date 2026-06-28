@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>リスニングツール - 設定</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #1f1f2e; /* ダークグレー背景 */
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      color: #e0e0e0;
+    }
+
+    .container {
+      background: #2c2c3a;
+      border-radius: 16px;
+      padding: 40px;
+      max-width: 600px;
+      width: 100%;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      text-align: center;
+    }
+
+    h1 {
+      color: #ffffff;
+      margin-bottom: 24px;
+      font-size: 1.6em;
+    }
+
+    .drop-zone {
+      border: 2px dashed #555;
+      border-radius: 12px;
+      padding: 60px 20px;
+      background: #3a3a4d;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      color: #bbb;
+      font-size: 1.2em;
+      margin-bottom: 20px;
+    }
+
+    .drop-zone.drag-over {
+      border-color: #888;
+      background: #4d4d66;
+      color: #fff;
+    }
+
+    .upload-btn {
+      background: linear-gradient(45deg, #6b8e23, #556b2f);
+      color: white;
+      border: none;
+      border-radius: 25px;
+      padding: 14px 28px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .upload-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(255,255,255,0.15);
+    }
+
+    .footer {
+      margin-top: 20px;
+      color: #aaa;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📄 SQLスクリプト アップロード</h1>
+
+    <div id="drop_zone" class="drop-zone">
+      ここに .txt ファイルをドロップ
+    </div>
+
+    <button onclick="input_probrem_info()" class="upload-btn">
+      🚀 アップロード実行
+    </button>
+
+    <div class="footer">
+      ※ .txt形式のSQLファイルのみ対応しています
+    </div>
+  </div>
+
+  <script src="setting.js"></script>
+</body>
+</html>
